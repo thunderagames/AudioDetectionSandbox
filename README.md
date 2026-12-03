@@ -104,6 +104,26 @@ El salto, la velocidad y el ataque se parametrizan en ese JSON (se aplica al arr
 **Salto:** solo se produce **sobre suelo sólido** (suelo o plataforma); mientras mantengas la nota del salto se
 alarga el salto hasta `jump_max_hold_s` (soltar antes = salto corto).
 
+#### Combos (polifonía — Hito 6 de `libnotemap`)
+Con **dos notas a la vez** se combinan acciones. Para activarlo usa el config polifónico del puente:
+
+```bash
+python3 bridge/notemap_bridge.py --port 9408 --config ../AudioScaleDetector/configs/electric_guitar_hiz_poly.json
+```
+
+Ese config añade `"detector": { "max_voices": 2 }` (1..4) al calibrado de guitarra; el juego ya aplica los
+controles **por intervalo** en cada paquete, así que los combos funcionan al sostener dos intervalos a la vez:
+
+| Combo | Cómo tocarlo | Efecto |
+| :--- | :--- | :--- |
+| **Correr + disparar** | sostener intervalo 0 **y** atacar (5) | avanzas mientras atacas |
+| **Correr + saltar** | sostener 0 **y** disparar/retrigger 4 | avanzas mientras saltas |
+| **Cualquier par** | sostener 2 intervalos distintos | las acciones de ambos se aplican |
+
+> **Límite documentado:** la estimación multipit monoaural (top-K espectral del BACF) es fiable en
+> **casos controlados: 2–3 notas simultáneas en registro medio** (guitarra/voz, sin distorsión). Con más
+> notas o timbres muy densos puede confundir octavas/armónicos (ver `plan_hito_6.md` §8).
+
 #### Nivel y meta
 - El **layout se define en `game_config.json` → `level`** (sin tocar la escena):
   - `platforms`: lista de `{ "x", "y", "w" }` — edita posiciones/anchos para acercar o separar las plataformas.
