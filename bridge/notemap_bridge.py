@@ -25,7 +25,9 @@ def _locate_wrapper():
         return env
     import os
 
-    candidate = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "AudioScaleDetector", "bindings", "python")
+    # notemap_bridge.py está en <repo>/bridge → ../.. = carpeta padre de los repos.
+    parent = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    candidate = os.path.join(parent, "AudioScaleDetector", "bindings", "python")
     if os.path.isdir(candidate):
         return candidate
     raise SystemExit("no encuentro el wrapper de libnotemap; usa LIBNOTEMAP_PY_PATH")
@@ -56,8 +58,8 @@ def main():
 
     config_path = args.config
     if not os.path.isabs(config_path):
-        repo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "AudioScaleDetector")
-        config_path = os.path.join(repo, config_path)
+        parent = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+        config_path = os.path.join(parent, "AudioScaleDetector", config_path)
 
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     sock.bind(("127.0.0.1", 0))
