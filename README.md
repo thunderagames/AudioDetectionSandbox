@@ -45,6 +45,10 @@ Verás por stdout las métricas (también sirve para depurar sin Godot).
 2. **F5** (ejecutar la escena `scenes/main.tscn`).
 3. Toca: la consola irá mostrando en vivo `gate · dBFS · f0 · cents · nota · intervalo · re-triggers`.
 
+> **Interfaz:** barra de nivel dBFS, LEDs de estado (gate / held / fuera de escala),
+> valores fijos por campo, una fila de **teclas de intervalo** que se iluminan al
+> sostener la nota, y una consola de historial abajo.
+
 ## Probando sin Godot (solo el puente)
 ```bash
 timeout 2 python3 bridge/notemap_bridge.py        # imprime JSON por stdout
