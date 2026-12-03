@@ -2,16 +2,16 @@
   "_comentario": "Parámetros de jugabilidad del plataformero (aplicados al arrancar). El layout (plataformas y bandera/meta) también se define aquí: edita y reinicia la escena (F5).",
   "player": {
     "speed": 260.0,
-    "jump_initial_velocity": -380.0,
-    "jump_hold_velocity": -220.0,
-    "jump_max_hold_s": 0.25,
+    "jump_initial_velocity": -450.0,
+    "jump_hold_velocity": -280.0,
+    "jump_max_hold_s": 0.35,
     "gravity": 980.0,
     "attack_duration_s": 0.18
   },
   "level": {
     "floor_y": 500.0,
     "platforms": [
-      { "x": 180, "y": 415, "w": 150 },
+      { "x": 180, "y": 425, "w": 150 },
       { "x": 400, "y": 335, "w": 150 },
       { "x": 620, "y": 255, "w": 150 },
       { "x": 760, "y": 175, "w": 140 }
