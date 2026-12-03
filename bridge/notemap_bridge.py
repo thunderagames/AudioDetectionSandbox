@@ -72,11 +72,17 @@ def main():
 
         retriggers = 0
         while True:
-            ctx.poll()
-            metrics = ctx.signal_metrics() or {}
+            # IMPORTANTE: is_triggered() se limpia con nm_poll(). Para capturar
+            # saltos/ataques (NOTE_ON / NOTE_RETRIGGER) hay que LEER ANTES de poll.
+            helds = [int(ctx.is_held(i)) for i in range(8)]
+            trigs = [int(ctx.is_triggered(i)) for i in range(8)]
             active = ctx.active_interval()
             held = ctx.is_held(active)
-            if ctx.is_triggered(active):
+            triggered_now = ctx.is_triggered(active)
+            metrics = ctx.signal_metrics() or {}
+            ctx.poll()  # consumidor: limpia el latch del trigger
+
+            if triggered_now:
                 retriggers += 1
 
             payload = {
@@ -91,8 +97,8 @@ def main():
                 "oos": int(ctx.is_out_of_scale()),
                 "retr": retriggers,
                 # Estados por intervalo (juegos → controles): sostenido o disparado.
-                "helds": [int(ctx.is_held(i)) for i in range(8)],
-                "trigs": [int(ctx.is_triggered(i)) for i in range(8)],
+                "helds": helds,
+                "trigs": trigs,
             }
             line = json.dumps(payload)
             sock.sendto(line.encode("utf-8"), ("127.0.0.1", args.port))
