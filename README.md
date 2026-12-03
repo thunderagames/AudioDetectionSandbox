@@ -9,7 +9,8 @@ Sandbox para **probar integraciones** de `libnotemap` con entornos consumidores 
 
 ```text
 AudioDetectionSandbox/
-├── Godot/            ← consola en Godot 4 (proyecto GDScript + escena)
+├── Godot/            ← MonitorConsole (consola de métricas)
+├── GodotPlatformer/  ← Juego de plataformas controlado por los intervalos de la escala
 ├── bridge/           ← puente Python: libnotemap → UDP (JSON)
 └── (próximas: Csharp/, …)
 ```
@@ -67,6 +68,29 @@ while time.time()-t<2:
     except Exception: pass
 "
 ```
+
+## Juego de plataformas — `GodotPlatformer` (controlado por la escala)
+
+1. **Puente** (puerto del juego: **9408**):
+```bash
+python3 bridge/notemap_bridge.py --port 9408 --config ../AudioScaleDetector/configs/electric_guitar_hiz.json
+```
+2. **Godot** → Import → `GodotPlatformer/project.godot` → **F5**.
+3. **Toca.** Asignación por defecto de los intervalos:
+
+| Intervalo | Acción |
+| :--- | :--- |
+| 0 | mover a la **izquierda** (sostenido) |
+| 2 | mover a la **derecha** (sostenido) |
+| 4 | **saltar** (al disparar la nota/retrigger) |
+| 5 | **atacar** (flash + hitbox breve) |
+
+Para reasignar: selecciona el nodo `Stage` en la escena → arriba a la derecha tienes los `@export`
+`interval_left/right/jump/attack` (o edítalos en `scripts/game.gd`).
+
+> El puente publica ahora `helds[i]` y `trigs[i]` por intervalo (mover con notas sostenidas,
+> saltar/atacar en el ataque de la nota). Puedes correr MonitorConsole (9407) y este juego
+> (9408) a la vez usando **dos puentes con `--port` distintos**, o uno por vez.
 
 ## Próximas integraciones
 - `Csharp/` — consumidor C# (Unity o .NET) vía P/Invoke del mismo `notemap.h`

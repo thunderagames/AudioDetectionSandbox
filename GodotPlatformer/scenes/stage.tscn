@@ -1,0 +1,85 @@
+[gd_scene load_steps=8 format=3 uid="uid://dtfrstgpltfrm0"]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
+
+[sub_resource type="RectangleShape2D" id="shape_player"]
+size = Vector2(28, 44)
+
+[sub_resource type="RectangleShape2D" id="shape_attack"]
+size = Vector2(36, 18)
+
+[sub_resource type="RectangleShape2D" id="shape_floor"]
+size = Vector2(960, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_platform"]
+size = Vector2(180, 26)
+
+[sub_resource type="RectangleShape2D" id="shape_wall"]
+size = Vector2(8, 600)
+
+[node name="Stage" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(160, 140)
+script = ExtResource("2_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("shape_player")
+
+[node name="Body" type="Polygon2D" parent="Player"]
+color = Color(0.25, 0.45, 0.9, 1)
+polygon = PackedVector2Array(-14, -22, 14, -22, 14, 22, -14, 22)
+
+[node name="AttackHitbox" type="Area2D" parent="Player"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/AttackHitbox"]
+shape = SubResource("shape_attack")
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(480, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("shape_floor")
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(330, 393)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("shape_platform")
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(4, 270)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLeft"]
+shape = SubResource("shape_wall")
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(956, 270)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight"]
+shape = SubResource("shape_wall")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Hud" type="Control" parent="UI"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 700.0
+offset_bottom = 120.0
+
+[node name="VBox" type="VBoxContainer" parent="UI/Hud"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 700.0
+offset_bottom = 120.0
+
+[node name="StatusLabel" type="Label" parent="UI/Hud/VBox"]
+unique_name_in_owner = true
+text = "Esperando libnotemap…"
+
+[node name="MappingLabel" type="Label" parent="UI/Hud/VBox"]
+unique_name_in_owner = true
+text = "Controles → ..."

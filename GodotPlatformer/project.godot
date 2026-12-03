@@ -1,0 +1,17 @@
+; GodotPlatformer — juego de plataformas controlado por los intervalos de la escala.
+config_version=5
+
+[application]
+
+config/name="Notemap Platformer (Godot)"
+run/main_scene="res://scenes/stage.tscn"
+config/features=PackedStringArray("4.7")
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=540
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"

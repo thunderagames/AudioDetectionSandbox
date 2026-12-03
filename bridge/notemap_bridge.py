@@ -90,6 +90,9 @@ def main():
                 "held": int(held),
                 "oos": int(ctx.is_out_of_scale()),
                 "retr": retriggers,
+                # Estados por intervalo (juegos → controles): sostenido o disparado.
+                "helds": [int(ctx.is_held(i)) for i in range(8)],
+                "trigs": [int(ctx.is_triggered(i)) for i in range(8)],
             }
             line = json.dumps(payload)
             sock.sendto(line.encode("utf-8"), ("127.0.0.1", args.port))
