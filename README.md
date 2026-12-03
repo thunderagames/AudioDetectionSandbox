@@ -104,6 +104,12 @@ El salto, la velocidad y el ataque se parametrizan en ese JSON (se aplica al arr
 **Salto:** solo se produce **sobre suelo sólido** (suelo o plataforma); mientras mantengas la nota del salto se
 alarga el salto hasta `jump_max_hold_s` (soltar antes = salto corto).
 
+#### Nivel y meta
+- El **layout se define en `game_config.json` → `level`** (sin tocar la escena):
+  - `platforms`: lista de `{ "x", "y", "w" }` — edita posiciones/anchos para acercar o separar las plataformas.
+  - `flag`: `{ "x", "y", "w", "h" }` — posición de la **bandera (meta)**; al tocarla aparece "¡META! 🏁"
+    y el jugador se detiene. Reinicia la escena (F5) para volver a jugar.
+
 > El puente publica ahora `helds[i]` y `trigs[i]` por intervalo (mover con notas sostenidas,
 > saltar/atacar en el ataque de la nota). Puedes correr MonitorConsole (9407) y este juego
 > (9408) a la vez usando **dos puentes con `--port` distintos**, o uno por vez.
