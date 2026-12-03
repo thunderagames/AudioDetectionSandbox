@@ -1,10 +1,11 @@
 extends Node2D
 # GodotPlatformer — recibe libnotemap por UDP (bridge) y mapea intervalos de la
-# escala a controles del jugador: mover(izq/der), saltar, atacar. La asignación
-# se define en el inspector (export) y queda fijada como los "controles".
+# escala a controles del jugador. Incluye DIAGNÓSTICO en la HUD para saber si el
+# puente envía datos (y si va la versión nueva con helds/trigs).
 
 const HOST := "127.0.0.1"
 const MAX_TRACKED_INTERVALS := 8
+const DATA_TIMEOUT_MS := 2000
 
 @export var port: int = 9408
 @export_range(0, 7) var interval_left: int = 0
@@ -13,6 +14,8 @@ const MAX_TRACKED_INTERVALS := 8
 @export_range(0, 7) var interval_attack: int = 5
 
 var udp := PacketPeerUDP.new()
+var packets := 0
+var last_seen_ms := 0
 
 @onready var player: CharacterBody2D = %Player
 @onready var status_label: Label = %StatusLabel
@@ -21,9 +24,9 @@ var udp := PacketPeerUDP.new()
 
 func _ready() -> void:
 	if udp.bind(port, HOST) != OK:
-		status_label.text = "ERROR: no se pudo escuchar UDP :%d" % port
+		status_label.text = "ERROR: UDP :%d en uso. Cierra otra app Godot o cambia el puerto (@export port)." % port
 	else:
-		status_label.text = "Esperando libnotemap (UDP %s:%d)…" % [HOST, port]
+		status_label.text = "Esperando datos… ejecuta:\n  python3 bridge/notemap_bridge.py --port %d --config ../AudioScaleDetector/configs/electric_guitar_hiz.json" % port
 	mapping_label.text = "Controles → izq=%d · der=%d · salto=%d · ataque=%d" % [
 		interval_left, interval_right, interval_jump, interval_attack,
 	]
@@ -33,6 +36,12 @@ func _process(_delta: float) -> void:
 	while udp.get_available_packet_count() > 0:
 		apply(JSON.parse_string(udp.get_packet().get_string_from_utf8()))
 
+	var now: int = Time.get_ticks_msec()
+	if last_seen_ms != 0 and now - last_seen_ms > DATA_TIMEOUT_MS:
+		status_label.text = "SIN DATOS >%d s — ¿puente corriendo con --port %d?\n  python3 bridge/notemap_bridge.py --port %d --config ../AudioScaleDetector/configs/electric_guitar_hiz.json" % [
+			DATA_TIMEOUT_MS / 1000, port, port,
+		]
+
 
 func apply(data: Variant) -> void:
 	if data == null or not data is Dictionary:
@@ -40,6 +49,14 @@ func apply(data: Variant) -> void:
 	var d: Dictionary = data
 	var helds: Array = d.get("helds", [])
 	var trigs: Array = d.get("trigs", [])
+	packets += 1
+	last_seen_ms = Time.get_ticks_msec()
+	if packets == 1:
+		print("[UDP] primer datagrama recibido en :%d" % port)
+
+	if helds.is_empty() and trigs.is_empty():
+		status_label.text = "⚠ puente SIN helds/trigs (versión vieja).\nReinicia con: python3 bridge/notemap_bridge.py --port %d" % port
+		return
 
 	var is_held := func(i: int) -> bool: return i < helds.size() and bool(helds[i])
 	var is_trig := func(i: int) -> bool: return i < trigs.size() and bool(trigs[i])
@@ -51,7 +68,9 @@ func apply(data: Variant) -> void:
 		is_trig.call(interval_attack),
 	)
 
-	status_label.text = "intervalo=%s nota=%s · held[%s] trig[%s] · ataques=%d" % [
+	var seconds := Time.get_ticks_msec() / 1000.0
+	status_label.text = "conectado (%d paq · t=%.0fs)  intervalo=%s nota=%s · held[%s] trig[%s] · ataques=%d" % [
+		packets, seconds,
 		str(d.get("interval", "-")),
 		str(d.get("nota", "---")),
 		_idx_summary(helds),

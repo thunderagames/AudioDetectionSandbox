@@ -42,13 +42,14 @@ func _physics_process(delta: float) -> void:
 		velocity.y += gravity * delta
 
 	var direction := 0.0
-	if _left:
+	# Fallback: flechas del teclado (para probar el juego sin libnotemap).
+	if _left or Input.is_action_pressed("ui_left"):
 		direction -= 1.0
-	if _right:
+	if _right or Input.is_action_pressed("ui_right"):
 		direction += 1.0
 	velocity.x = direction * SPEED
 
-	if _jump:
+	if _jump or Input.is_action_just_pressed("ui_up"):
 		velocity.y = JUMP_VELOCITY
 
 	move_and_slide()
