@@ -114,7 +114,7 @@ func _build_ui() -> void:
 	margin.add_child(vbox)
 
 	var header := Label.new()
-	header.text = "libnotemap · Godot monitor"
+	header.text = "MonitorConsole — libnotemap"
 	header.add_theme_font_size_override("font_size", 20)
 	header.add_theme_color_override("font_color", Color(0.42, 0.78, 1.0))
 	vbox.add_child(header)

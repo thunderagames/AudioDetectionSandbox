@@ -3,6 +3,8 @@
 Sandbox para **probar integraciones** de `libnotemap` con entornos consumidores reales.
 **No tiene tests unitarios:** es código funcional para comprobar cómo funciona cada conexión.
 
+> El primer acercamiento (consola en Godot) se llama **MonitorConsole**.
+
 ## Estructura (una carpeta por integración)
 
 ```text
