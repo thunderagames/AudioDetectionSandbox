@@ -6,6 +6,7 @@ extends Node2D
 const HOST := "127.0.0.1"
 const MAX_TRACKED_INTERVALS := 8
 const DATA_TIMEOUT_MS := 2000
+const CONFIG_PATH := "res://config/game_config.json"
 
 @export var port: int = 9408
 @export_range(0, 7) var interval_left: int = 0
@@ -14,6 +15,7 @@ const DATA_TIMEOUT_MS := 2000
 @export_range(0, 7) var interval_attack: int = 5
 
 var udp := PacketPeerUDP.new()
+var parameters := {}
 var packets := 0
 var last_seen_ms := 0
 
@@ -23,6 +25,8 @@ var last_seen_ms := 0
 
 
 func _ready() -> void:
+	_load_config()
+	player.configure(parameters.get("player", {}))
 	if udp.bind(port, HOST) != OK:
 		status_label.text = "ERROR: UDP :%d en uso. Cierra otra app Godot o cambia el puerto (@export port)." % port
 	else:
@@ -64,7 +68,8 @@ func apply(data: Variant) -> void:
 	player.set_control(
 		is_held.call(interval_left),
 		is_held.call(interval_right),
-		is_trig.call(interval_jump),
+		is_trig.call(interval_jump),   # dispara el salto
+		is_held.call(interval_jump),   # sostener la nota alarga el salto
 		is_trig.call(interval_attack),
 	)
 
@@ -85,6 +90,16 @@ func _idx_summary(array: Array) -> String:
 		if bool(array[i]):
 			out.append(str(i))
 	return ",".join(out)
+
+
+func _load_config() -> void:
+	var file := FileAccess.open(CONFIG_PATH, FileAccess.READ)
+	if file == null:
+		print("[game] no se encontró %s; usando defaults" % CONFIG_PATH)
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if parsed is Dictionary:
+		parameters = parsed
 
 
 func _exit_tree() -> void:

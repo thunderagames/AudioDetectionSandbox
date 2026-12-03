@@ -45,9 +45,21 @@ position = Vector2(480, 520)
 shape = SubResource("shape_floor")
 
 [node name="Platform" type="StaticBody2D" parent="."]
-position = Vector2(330, 393)
+position = Vector2(300, 433)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("shape_platform")
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(620, 343)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+shape = SubResource("shape_platform")
+
+[node name="Platform3" type="StaticBody2D" parent="."]
+position = Vector2(230, 258)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3"]
 shape = SubResource("shape_platform")
 
 [node name="WallLeft" type="StaticBody2D" parent="."]

@@ -1,0 +1,11 @@
+{
+  "_comentario": "Parámetros de jugabilidad del plataformero (aplicados al arrancar). Cambia y reinicia la escena.",
+  "player": {
+    "speed": 260.0,
+    "jump_initial_velocity": -380.0,
+    "jump_hold_velocity": -220.0,
+    "jump_max_hold_s": 0.25,
+    "gravity": 980.0,
+    "attack_duration_s": 0.18
+  }
+}

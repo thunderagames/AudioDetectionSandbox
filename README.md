@@ -88,6 +88,22 @@ python3 bridge/notemap_bridge.py --port 9408 --config ../AudioScaleDetector/conf
 Para reasignar: selecciona el nodo `Stage` en la escena → arriba a la derecha tienes los `@export`
 `interval_left/right/jump/attack` (o edítalos en `scripts/game.gd`).
 
+#### Configuración de jugabilidad — `GodotPlatformer/config/game_config.json`
+
+El salto, la velocidad y el ataque se parametrizan en ese JSON (se aplica al arrancar):
+
+| Clave | Por defecto | Descripción |
+| :--- | :--- | :--- |
+| `speed` | 260 | velocidad horizontal |
+| `jump_initial_velocity` | -380 | impulso inicial del salto |
+| `jump_hold_velocity` | -220 | empuje hacia arriba mientras sostienes la nota |
+| `jump_max_hold_s` | 0.25 | límite temporal del salto sostenido (s) |
+| `gravity` | 980 | gravedad |
+| `attack_duration_s` | 0.18 | duración del ataque/hitbox |
+
+**Salto:** solo se produce **sobre suelo sólido** (suelo o plataforma); mientras mantengas la nota del salto se
+alarga el salto hasta `jump_max_hold_s` (soltar antes = salto corto).
+
 > El puente publica ahora `helds[i]` y `trigs[i]` por intervalo (mover con notas sostenidas,
 > saltar/atacar en el ataque de la nota). Puedes correr MonitorConsole (9407) y este juego
 > (9408) a la vez usando **dos puentes con `--port` distintos**, o uno por vez.
