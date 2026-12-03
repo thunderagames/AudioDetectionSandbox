@@ -1,0 +1,14 @@
+# Godot
+.godot/
+*.import
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+
+# Artefactos (la .so vive en el repo principal)
+build/
+*.so
